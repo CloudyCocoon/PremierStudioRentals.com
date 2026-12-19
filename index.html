@@ -47,6 +47,9 @@
 
 			</div>
 
+		<!-- Sidebar tab (desktop) -->
+			<button id="sidebarTab" type="button" aria-label="Hide menu" aria-controls="header" aria-expanded="true"></button>
+
 		<!-- Main -->
 			<div id="main">
 
@@ -175,6 +178,16 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script>
+				(function() {
+					var tab = document.getElementById('sidebarTab');
+					tab.addEventListener('click', function() {
+						var closed = document.body.classList.toggle('sidebar-closed');
+						tab.setAttribute('aria-expanded', closed ? 'false' : 'true');
+						tab.setAttribute('aria-label', closed ? 'Show menu' : 'Hide menu');
+					});
+				})();
+			</script>
 
 </body>
 </html>
