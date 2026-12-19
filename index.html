@@ -19,6 +19,14 @@
 		<link rel="icon" type="image/png" href="images/favicon-32.png" />
 		<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 		<link rel="stylesheet" href="assets/css/main.css?v=3" />
+		<!-- Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-S1GKY8BM8N"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-S1GKY8BM8N');
+		</script>
 	</head>
 	<body class="is-preload">
 
@@ -178,6 +186,17 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script>
+				// Count clicks on the email and phone links in Google Analytics.
+				document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach(function(link) {
+					link.addEventListener('click', function() {
+						if (typeof gtag !== 'function') return;
+						gtag('event', 'contact_click', {
+							method: link.href.indexOf('mailto:') === 0 ? 'email' : 'phone'
+						});
+					});
+				});
+			</script>
 			<script>
 				(function() {
 					var tab = document.getElementById('sidebarTab');
