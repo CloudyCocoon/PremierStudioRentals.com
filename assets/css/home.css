@@ -30,7 +30,10 @@ img{max-width:100%;height:auto;display:block}
 @keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(230%)}}
 
 /* 2 + 3. Pinned photo: locks to the screen, then text rises over it */
-.pin{position:relative;height:320svh}
+.pin{position:relative;height:100svh}
+.pin.rises{height:175svh}
+.pin.flat .stage{position:relative;--shade:.55}
+.pin.flat .rise{opacity:1}
 .stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;background:#111 center/cover no-repeat;--shade:.15}
 .stage:after{content:'';position:absolute;inset:0;background:rgba(0,0,0,var(--shade))}
 .rise{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;opacity:0;will-change:transform,opacity}
@@ -78,7 +81,8 @@ img{max-width:100%;height:auto;display:block}
   .bar .call{margin-left:auto}
   .doors{grid-template-columns:minmax(0,1fr)}
   .door{min-height:130px}
-  .pin{height:280svh}
+  .pin.flat{height:auto}
+  .pin.flat .stage{min-height:100svh;height:auto;padding:90px 0 110px}
   .trailer{grid-template-columns:minmax(0,1fr)}
   .trailer .img{min-height:55svh}
   .foot-grid{grid-template-columns:minmax(0,1fr)}
