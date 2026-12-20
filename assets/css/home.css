@@ -32,7 +32,8 @@ img{max-width:100%;height:auto;display:block}
 /* 2 + 3. Pinned photo: locks to the screen, then text rises over it */
 .pin{position:relative;height:100svh}
 .pin.rises{height:175svh}
-.pin.flat .stage{position:relative;--shade:.55}
+.pin.flat{height:135svh}
+.pin.flat .stage{--shade:.55}
 .pin.flat .rise{opacity:1}
 .stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;background:#111 center/cover no-repeat;--shade:.15}
 .stage:after{content:'';position:absolute;inset:0;background:rgba(0,0,0,var(--shade))}
@@ -82,6 +83,7 @@ img{max-width:100%;height:auto;display:block}
   .doors{grid-template-columns:minmax(0,1fr)}
   .door{min-height:130px}
   .pin.flat{height:auto}
+  .pin.flat:after{content:"";display:block;height:30svh}
   .pin.flat .stage{min-height:100svh;height:auto;padding:90px 0 110px}
   .trailer{grid-template-columns:minmax(0,1fr)}
   .trailer .img{min-height:55svh}
