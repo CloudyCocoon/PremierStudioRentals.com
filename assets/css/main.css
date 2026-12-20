@@ -3016,3 +3016,20 @@ input, select, textarea {
   body.sidebar-closed #sidebarTab { left: 0; }
   body.sidebar-closed #sidebarTab:before { transform: rotate(-135deg); margin-left: -4px; }
 }
+
+/* Premier logo (Imperial Script P + Italianno) */
+#top .hero-logo {
+  display: block;
+  width: clamp(300px, 44vw, 700px);
+  height: auto;
+  margin: 0 auto;
+}
+#logo h1 { line-height: 0; }
+#logo .side-logo {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+@media screen and (max-width: 960px) {
+  #logo .side-logo { width: 140px; }
+}
