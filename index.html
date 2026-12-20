@@ -51,23 +51,25 @@
 
 		<!-- 2. Trailer photo stays put, tagline rises -->
 		<section class="pin" id="intro">
-			<div class="photo" style="background-image:url(images/exterior1.jpg)" role="img" aria-label="Premier luxury restroom trailer"></div>
+			<div class="stage" style="background-image:url(images/exterior1.jpg)" role="img" aria-label="Premier luxury restroom trailer">
 			<div class="rise">
-				<h2 class="serif reveal">Luxury trailers for any occasion</h2>
+				<h2 class="serif">Luxury trailers for any occasion</h2>
 				<p class="reveal">Restroom trailers with the finish of a boutique hotel, delivered anywhere in Southern California.</p>
-				<a class="call fill reveal" href="tel:+16262603738">Call 626-260-3738</a>
+				<a class="call fill" href="tel:+16262603738">Call 626-260-3738</a>
+			</div>
 			</div>
 		</section>
 
 		<!-- 3. Second photo stays put, the two paths rise -->
 		<section class="pin" id="paths">
-			<div class="photo" style="background-image:url(images/banner.jpg)" role="img" aria-label=""></div>
+			<div class="stage" style="background-image:url(images/banner.jpg)">
 			<div class="rise">
-				<h2 class="serif reveal">What are you planning?</h2>
+				<h2 class="serif">What are you planning?</h2>
 				<div class="doors">
-					<a class="door reveal" href="events.html"><span class="serif">Events &amp; Weddings</span><span>Galas, parties, festivals and weddings.</span><b>Explore</b></a>
-					<a class="door reveal" href="#trailer"><span class="serif">Productions</span><span>Film, TV and commercial sets.</span><b>Explore</b></a>
+					<a class="door" href="events.html"><span class="serif">Events &amp; Weddings</span><span>Galas, parties, festivals and weddings.</span><b>Explore</b></a>
+					<a class="door" href="#trailer"><span class="serif">Productions</span><span>Film, TV and commercial sets.</span><b>Explore</b></a>
 				</div>
+			</div>
 			</div>
 		</section>
 
@@ -131,6 +133,27 @@
 			}
 			window.addEventListener('scroll', onScroll, { passive: true });
 			onScroll();
+
+			// Pinned photos: the photo locks to the screen, then the text rises over it.
+			var pins = document.querySelectorAll('.pin');
+			var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			function pin() {
+				var vh = window.innerHeight;
+				pins.forEach(function (sec) {
+					var r = sec.getBoundingClientRect();
+					var p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+					// 0-25%: photo alone. 25-60%: text rises in. 60-100%: text holds, then the next section scrolls up.
+					var t = still ? 1 : Math.min(1, Math.max(0, (p - 0.25) / 0.35));
+					var e = 1 - Math.pow(1 - t, 3);
+					var rise = sec.querySelector('.rise');
+					rise.style.opacity = e;
+					rise.style.transform = 'translateY(' + ((1 - e) * 45) + 'vh)';
+					sec.querySelector('.stage').style.setProperty('--shade', 0.15 + 0.45 * e);
+				});
+			}
+			window.addEventListener('scroll', pin, { passive: true });
+			window.addEventListener('resize', pin);
+			pin();
 
 			// Text fades up as it scrolls into view.
 			var items = document.querySelectorAll('.reveal');
