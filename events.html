@@ -16,7 +16,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" />
-	<link rel="stylesheet" href="assets/css/events.css?v=5" />
+	<link rel="stylesheet" href="assets/css/events.css?v=7" />
 	<!-- Google Analytics -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-S1GKY8BM8N"></script>
 	<script>
@@ -84,12 +84,17 @@
 			</div>
 		</section>
 
-		<!-- Every celebration -->
+		<!-- Every celebration: photo tiles by event type (stock photos from Pexels, free license) -->
 		<section class="events wrap">
 			<p class="kicker">And every celebration</p>
 			<h2 class="serif reveal">Hosting something else?</h2>
 			<p class="lead reveal" style="margin:16px auto 0">The same trailers and care, for any gathering.</p>
-			<div class="chips reveal"><span>Engagement parties</span><span>Birthdays &amp; anniversaries</span><span>Galas &amp; fundraisers</span><span>Corporate events</span><span>Festivals</span><span>Backyard parties</span></div>
+			<div class="tiles" id="tiles">
+				<a class="tile reveal" href="#quote"><div class="ph" style="background-image:url(images/events/gala.jpg)"></div><h3 class="serif">Galas &amp; fundraisers</h3><p>Black-tie evenings that deserve more than a portable.</p></a>
+				<a class="tile reveal" href="#quote"><div class="ph" style="background-image:url(images/events/party.jpg)"></div><h3 class="serif">Private parties</h3><p>Birthdays, anniversaries and backyard celebrations.</p></a>
+				<a class="tile reveal" href="#quote"><div class="ph" style="background-image:url(images/events/corporate.jpg)"></div><h3 class="serif">Corporate events</h3><p>Launches, retreats and company gatherings.</p></a>
+				<a class="tile reveal" href="#quote"><div class="ph" style="background-image:url(images/events/festival.jpg)"></div><h3 class="serif">Festivals</h3><p>Outdoor crowds, comfortably looked after.</p></a>
+			</div>
 		</section>
 
 		<!-- Gallery (placeholders until the wedding shoot) -->
