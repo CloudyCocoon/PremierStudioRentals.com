@@ -56,9 +56,14 @@ h2.serif{font-size:clamp(36px,4.6vw,60px);line-height:1.06}
 .wed .more:hover{color:var(--gold-d)}
 
 /* From set to celebration */
-.set{padding-top:clamp(50px,7vw,90px);text-align:center}
-.set p.serif{font-size:clamp(24px,2.6vw,34px);line-height:1.35;max-width:32ch;margin:18px auto 0}
-.set .credits{margin-top:22px;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.set{background:var(--sand);padding:clamp(44px,6vw,80px) 0;margin-top:clamp(10px,2vw,20px)}
+.set-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.set p.serif{font-size:clamp(26px,3vw,40px);line-height:1.2;margin-top:12px;max-width:20ch}
+.studios{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.studios li{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,2.2vw,30px);padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.studios li:nth-child(odd){padding-right:16px}
+.studios li:last-child{grid-column:1/-1}
+@media (max-width:820px){.set-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* Every celebration */
 .events{padding:clamp(70px,10vw,130px) 0;text-align:center}
