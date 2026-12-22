@@ -56,10 +56,9 @@ h2.serif{font-size:clamp(36px,4.6vw,60px);line-height:1.06}
 .wed .more:hover{color:var(--gold-d)}
 
 /* From set to celebration */
-.set{padding-top:clamp(70px,10vw,130px);text-align:center}
+.set{padding-top:clamp(50px,7vw,90px);text-align:center}
 .set p.serif{font-size:clamp(24px,2.6vw,34px);line-height:1.35;max-width:32ch;margin:18px auto 0}
 .set .credits{margin-top:22px;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
-.set + .events{padding-top:clamp(60px,8vw,100px)}
 
 /* Every celebration */
 .events{padding:clamp(70px,10vw,130px) 0;text-align:center}
