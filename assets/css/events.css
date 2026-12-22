@@ -49,6 +49,9 @@ h2.serif{font-size:clamp(36px,4.6vw,60px);line-height:1.06}
 .wed li b{display:block;font-weight:500;color:var(--ink)}
 .wed li span{color:var(--mut)}
 
+.wed .more{display:inline-block;margin-top:30px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--gold-d);padding-bottom:4px;letter-spacing:.04em}
+.wed .more:hover{color:var(--gold-d)}
+
 /* Every celebration */
 .events{padding:clamp(70px,10vw,130px) 0;text-align:center}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px auto 0;max-width:760px}
