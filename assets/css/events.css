@@ -128,7 +128,6 @@ form .note{grid-column:1/-1;text-align:center;font-size:13px;color:#9d978c}
 .chips span:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
 .bar{transition:box-shadow .3s,padding .3s}
 .bar.scrolled{box-shadow:0 6px 24px rgba(40,30,15,.06);padding-block:11px}
-.wed .ph{will-change:transform}
 .faq details[open] p{animation:faq .45s ease}
 @keyframes faq{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .sticky-call{display:none}

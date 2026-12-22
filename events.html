@@ -177,14 +177,12 @@
 					encodeURIComponent('Event quote request') + '&body=' + encodeURIComponent(lines.join('\n'));
 			});
 			var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			var bar = document.getElementById('bar'), pic = document.querySelector('.hero-pic'), wph = document.querySelector('.wed .ph');
+			var bar = document.getElementById('bar'), pic = document.querySelector('.hero-pic');
 			function onScroll() {
 				var y = window.scrollY;
 				bar.classList.toggle('scrolled', y > 10);
 				if (still) return;
 				if (y < window.innerHeight * 1.5) pic.style.transform = 'translateY(' + (y * 0.12) + 'px) scale(1.06)';
-				var r = wph.getBoundingClientRect();
-				if (r.bottom > 0 && r.top < window.innerHeight) wph.style.transform = 'translateY(' + ((r.top + r.height / 2 - window.innerHeight / 2) * -0.06) + 'px)';
 			}
 			window.addEventListener('scroll', onScroll, { passive: true });
 			onScroll();
