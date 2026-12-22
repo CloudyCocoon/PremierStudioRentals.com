@@ -16,7 +16,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" />
-	<link rel="stylesheet" href="assets/css/events.css?v=1" />
+	<link rel="stylesheet" href="assets/css/events.css?v=2" />
 	<!-- Google Analytics -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-S1GKY8BM8N"></script>
 	<script>
@@ -28,7 +28,7 @@
 </head>
 <body>
 
-	<header class="bar">
+	<header class="bar" id="bar">
 		<a href="index.html" aria-label="Premier home"><img class="mini" src="images/logo/premier-logo-black.svg" alt="Premier" width="678" height="273" /></a>
 		<nav aria-label="Main">
 			<a href="index.html#paths">Productions</a>
@@ -42,10 +42,10 @@
 	<main>
 		<!-- Hero (placeholder photo until the wedding shoot) -->
 		<section class="hero wrap">
-			<p class="kicker">Weddings &amp; Events</p>
-			<h1 class="serif">Every detail, even this one</h1>
-			<p class="lead">Luxury restroom trailers for weddings and celebrations across Southern California. Solar powered, beautifully finished and fully looked after.</p>
-			<div class="hero-img" role="img" aria-label="Premier luxury restroom trailer"></div>
+			<p class="kicker load" style="--d:0s">Weddings &amp; Events</p>
+			<h1 class="serif load" style="--d:.12s">Every detail, even this one</h1>
+			<p class="lead load" style="--d:.26s">Luxury restroom trailers for weddings and celebrations across Southern California. Solar powered, beautifully finished and fully looked after.</p>
+			<div class="hero-img load" style="--d:.4s"><div class="hero-pic" role="img" aria-label="Premier luxury restroom trailer"></div></div>
 		</section>
 
 		<!-- How it works -->
@@ -107,11 +107,11 @@
 			<p class="kicker">Gallery</p>
 			<h2 class="serif">A closer look</h2>
 			<div class="gallery">
-				<div class="big" style="background-image:url(images/exterior1.jpg)"></div>
-				<div style="background-image:url(images/interior1.jpg)"></div>
-				<div style="background-image:url(images/exterior1.jpg);background-position:left"></div>
-				<div style="background-image:url(images/interior1.jpg);background-position:right"></div>
-				<div style="background-image:url(images/exterior1.jpg);background-position:right bottom"></div>
+				<div class="big reveal" style="background-image:url(images/exterior1.jpg)"></div>
+				<div class="reveal" style="background-image:url(images/interior1.jpg)"></div>
+				<div class="reveal" style="background-image:url(images/exterior1.jpg);background-position:left"></div>
+				<div class="reveal" style="background-image:url(images/interior1.jpg);background-position:right"></div>
+				<div class="reveal" style="background-image:url(images/exterior1.jpg);background-position:right bottom"></div>
 			</div>
 		</section>
 
@@ -176,6 +176,20 @@
 				window.location.href = 'mailto:PremierStudioRentals@Gmail.com?subject=' +
 					encodeURIComponent('Event quote request') + '&body=' + encodeURIComponent(lines.join('\n'));
 			});
+			var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			var bar = document.getElementById('bar'), pic = document.querySelector('.hero-pic'), wph = document.querySelector('.wed .ph');
+			function onScroll() {
+				var y = window.scrollY;
+				bar.classList.toggle('scrolled', y > 10);
+				if (still) return;
+				if (y < window.innerHeight * 1.5) pic.style.transform = 'translateY(' + (y * 0.12) + 'px) scale(1.06)';
+				var r = wph.getBoundingClientRect();
+				if (r.bottom > 0 && r.top < window.innerHeight) wph.style.transform = 'translateY(' + ((r.top + r.height / 2 - window.innerHeight / 2) * -0.06) + 'px)';
+			}
+			window.addEventListener('scroll', onScroll, { passive: true });
+			onScroll();
+			requestAnimationFrame(function () { document.body.classList.add('loaded'); });
+
 			var items = document.querySelectorAll('.reveal');
 			if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
 			var io = new IntersectionObserver(function (entries) {
