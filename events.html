@@ -146,7 +146,8 @@
 					<label>Phone<input type="tel" name="Phone" required /></label>
 					<label class="full">Email<input type="email" name="Email" /></label>
 					<button type="submit">Send request</button>
-					<p class="note">This opens your email app with the details filled in.</p>
+					<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+					<p class="note" aria-live="polite">We'll get back to you as soon as we can.</p>
 				</form>
 			</div>
 		</section>
@@ -167,13 +168,27 @@
 					gtag('event', 'contact_click', { method: link.href.indexOf('mailto:') === 0 ? 'email' : 'phone' });
 				});
 			});
-			document.getElementById('quoteForm').addEventListener('submit', function (e) {
+			// Quote form: sent through FormSubmit (free) straight to the Premier inbox.
+			var form = document.getElementById('quoteForm'), note = form.querySelector('.note'), btn = form.querySelector('button');
+			form.addEventListener('submit', function (e) {
 				e.preventDefault();
-				var lines = [];
-				new FormData(this).forEach(function (v, k) { if (v) lines.push(k + ': ' + v); });
-				if (typeof gtag === 'function') gtag('event', 'quote_submit', { page: 'events' });
-				window.location.href = 'mailto:PremierStudioRentals@Gmail.com?subject=' +
-					encodeURIComponent('Event quote request') + '&body=' + encodeURIComponent(lines.join('\n'));
+				var data = new FormData(form);
+				data.append('_subject', 'New ' + (data.get('Event type') || 'event') + ' quote request');
+				data.append('_template', 'table');
+				data.append('_captcha', 'false');
+				btn.disabled = true; btn.textContent = 'Sending...';
+				fetch('https://formsubmit.co/ajax/PremierStudioRentals@Gmail.com', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+					.then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+					.then(function () {
+						if (typeof gtag === 'function') gtag('event', 'quote_submit', { page: 'events' });
+						form.reset();
+						note.textContent = "Thank you. We've received your request and will be in touch soon.";
+						btn.textContent = 'Sent';
+					})
+					.catch(function () {
+						note.textContent = "Something went wrong. Please call us at 626-260-3738.";
+						btn.disabled = false; btn.textContent = 'Send request';
+					});
 			});
 			var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			var bar = document.getElementById('bar'), pic = document.querySelector('.hero-pic');
